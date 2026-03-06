@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سوق الحسابات - متجر حسابات الألعاب</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-storage.js"></script>
+    <!-- EmailJS for notifications -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    متجر حسابات الألعاب
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="marketplace.html" class="active">سوق الحسابات</a></li>
+                    <li><a href="sell.html">بيع حسابك</a></li>
+                    <li><a href="admin.html" class="admin-link">لوحة التحكم</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Marketplace Header -->
+    <section class="marketplace-header">
+        <div class="container">
+            <h1>سوق الحسابات</h1>
+            <p>تصفح واشتري من حسابات الألعاب المتاحة</p>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="ابحث عن اسم اللعبة...">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accounts Grid -->
+    <section class="accounts">
+        <div class="container">
+            <div id="accountsGrid" class="accounts-grid">
+                <!-- Accounts will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2>تواصل معنا</h2>
+            <div class="contact-content">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h3>الهاتف</h3>
+                        <p dir="ltr">0704973576</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h3>البريد الإلكتروني</h3>
+                        <p>nigchtfalt@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 متجر حسابات الألعاب. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closePaymentModal()">&times;</span>
+            
+            <!-- Step 1: Buyer Information -->
+            <div id="buyerInfoStep" class="modal-step">
+                <h2>معلومات المشتري</h2>
+                <form id="buyerInfoForm" class="buyer-form">
+                    <div class="form-group">
+                        <label for="buyerName">الاسم الكامل *</label>
+                        <input type="text" id="buyerName" required placeholder="أدخل اسمك الكامل">
+                    </div>
+                    <div class="form-group">
+                        <label for="buyerEmail">البريد الإلكتروني *</label>
+                        <input type="email" id="buyerEmail" required placeholder="example@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="buyerPhone">رقم الهاتف</label>
+                        <input type="tel" id="buyerPhone" placeholder="رقم الهاتف (اختياري)">
+                    </div>
+                    <button type="submit" class="btn btn-primary">التالي - اختيار طريقة الدفع</button>
+                </form>
+            </div>
+
+            <!-- Step 2: Payment Options -->
+            <div id="paymentOptionsStep" class="modal-step hidden">
+                <h2>طرق الدفع</h2>
+                <div class="account-summary">
+                    <h3>تفاصيل الحساب المختار</h3>
+                    <p id="selectedAccountInfo"></p>
+                </div>
+                <div class="payment-options">
+                    <div class="payment-option">
+                        <h3>تواصل مع البائع</h3>
+                        <div class="contact-methods">
+                            <a href="mailto:nigchtfalt@gmail.com" class="contact-link">
+                                <i class="fas fa-envelope"></i>
+                                nigchtfalt@gmail.com
+                            </a>
+                            <a href="https://wa.me/0704973576" class="contact-link" target="_blank">
+                                <i class="fab fa-whatsapp"></i>
+                                0704973576
+                            </a>
+                            <a href="https://discord.gg/YxRCCZu2SR" class="contact-link" target="_blank">
+                                <i class="fab fa-discord"></i>
+                                Discord Server
+                            </a>
+                        </div>
+                    </div>
+                    <div class="payment-option paypal-option">
+                        <h3>الدفع المباشر عبر PayPal</h3>
+                        <button id="paypalButton" class="btn btn-paypal">
+                            <i class="fab fa-paypal"></i>
+                            ادفع عبر PayPal
+                        </button>
+                        <p class="paypal-note">سيتم فتح PayPal في نافذة جديدة</p>
+                    </div>
+                </div>
+                <button onclick="goBackToBuyerInfo()" class="btn btn-secondary">العودة</button>
+            </div>
+
+            <!-- Step 3: Payment Confirmation -->
+            <div id="paymentConfirmationStep" class="modal-step hidden">
+                <h2>تأكيد الدفع</h2>
+                <div class="confirmation-content">
+                    <i class="fas fa-check-circle success-icon"></i>
+                    <p>هل قمت بإتمام الدفع عبر PayPal؟</p>
+                    <div class="confirmation-buttons">
+                        <button onclick="confirmPayment()" class="btn btn-success">نعم، تم الدفع - إرسال الإشعار</button>
+                        <button onclick="goBackToPaymentOptions()" class="btn btn-secondary">العودة للدفع</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading indicator -->
+            <div id="notificationLoading" class="loading hidden">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>جاري إرسال الإشعار...</p>
+            </div>
+
+            <!-- Success message -->
+            <div id="notificationSuccess" class="success-message hidden">
+                <i class="fas fa-check-circle"></i>
+                <h3>تم بنجاح!</h3>
+                <p>تم إرسال إشعار بالشراء إلى صاحب الموقع. سيتم التواصل معك قريباً.</p>
+                <button onclick="closePaymentModal()" class="btn btn-primary">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - متجر حسابات الألعاب</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-storage.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    متجر حسابات الألعاب
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="marketplace.html">سوق الحسابات</a></li>
+                    <li><a href="sell.html">بيع حسابك</a></li>
+                    <li><a href="admin.html" class="active admin-link">لوحة التحكم</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Panel Header -->
+    <section class="admin-header">
+        <div class="container">
+            <h1><i class="fas fa-cogs"></i> لوحة التحكم</h1>
+            <p>إدارة الحسابات والتحكم في السوق</p>
+        </div>
+    </section>
+
+    <!-- Admin Content -->
+    <section class="admin-panel">
+        <div class="container">
+            <div class="admin-grid">
+                <!-- Stats Cards -->
+                <div class="stats-section">
+                    <h2>الإحصائيات</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-list"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>إجمالي الحسابات</h3>
+                                <p id="totalAccounts">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-hourglass-half"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>قيد المراجعة</h3>
+                                <p id="pendingAccounts">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>معتمدة</h3>
+                                <p id="approvedAccounts">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Account Section -->
+                <div class="admin-section">
+                    <h2>إضافة حساب جديد</h2>
+                    <form id="adminAddAccountForm" class="admin-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="adminGameName">اسم اللعبة</label>
+                                <input type="text" id="adminGameName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="adminAccountLevel">مستوى الحساب</label>
+                                <input type="text" id="adminAccountLevel" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="adminDescription">الوصف</label>
+                            <textarea id="adminDescription" rows="3" required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="adminPrice">السعر</label>
+                                <input type="number" id="adminPrice" min="0" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="adminStatus">الحالة</label>
+                                <select id="adminStatus" required>
+                                    <option value="pending">قيد المراجعة</option>
+                                    <option value="approved">معتمد</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">إضافة الحساب</button>
+                    </form>
+                </div>
+
+                <!-- Accounts Management Section -->
+                <div class="admin-section">
+                    <h2>إدارة الحسابات</h2>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" onclick="filterAccounts('all')">الكل</button>
+                        <button class="filter-btn" onclick="filterAccounts('pending')">قيد المراجعة</button>
+                        <button class="filter-btn" onclick="filterAccounts('approved')">معتمدة</button>
+                    </div>
+                    <div class="accounts-table-container">
+                        <table class="accounts-table">
+                            <thead>
+                                <tr>
+                                    <th>اسم اللعبة</th>
+                                    <th>المستوى</th>
+                                    <th>السعر</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="accountsTableBody">
+                                <!-- Accounts will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2>تواصل معنا</h2>
+            <div class="contact-content">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h3>الهاتف</h3>
+                        <p dir="ltr">0704973576</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h3>البريد الإلكتروني</h3>
+                        <p>nigchtfalt@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 متجر حسابات الألعاب. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

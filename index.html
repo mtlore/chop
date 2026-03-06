@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر حسابات الألعاب</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-storage.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    متجر حسابات الألعاب
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">الرئيسية</a></li>
+                    <li><a href="marketplace.html">سوق الحسابات</a></li>
+                    <li><a href="sell.html">بيع حسابك</a></li>
+                    <li><a href="admin.html" class="admin-link">لوحة التحكم</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>متجر حسابات الألعاب المتطورة</h1>
+                <p>اشترِ وبِع حسابات الألعاب الخاصة بك بسهولة وأمان</p>
+                <div class="hero-buttons">
+                    <a href="marketplace.html" class="btn btn-primary">تصفح الحسابات</a>
+                    <a href="sell.html" class="btn btn-secondary">بيع حسابك الآن</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-gamepad"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2>لماذا تختار متجرنا؟</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>آمن وموثوق</h3>
+                    <p>جميع المعاملات محمية بأعلى معايير الأمان</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3>سريع وسهل</h3>
+                    <p>عملية الشراء والبيع بسيطة وسريعة جداً</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>مجتمع نشط</h3>
+                    <p>آلاف اللاعبين يثقون بنا يومياً</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3>أسعار عادلة</h3>
+                    <p>أفضل الأسعار في سوق حسابات الألعاب</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Games Section -->
+    <section class="popular-games">
+        <div class="container">
+            <h2>الألعاب الشهيرة</h2>
+            <div class="games-grid">
+                <div class="game-item">
+                    <div class="game-icon"><i class="fab fa-rocketchat"></i></div>
+                    <h3>Roblox</h3>
+                </div>
+                <div class="game-item">
+                    <div class="game-icon"><i class="fas fa-bomb"></i></div>
+                    <h3>PUBG</h3>
+                </div>
+                <div class="game-item">
+                    <div class="game-icon"><i class="fas fa-fire"></i></div>
+                    <h3>Fortnite</h3>
+                </div>
+                <div class="game-item">
+                    <div class="game-icon"><i class="fas fa-crown"></i></div>
+                    <h3>Clash of Clans</h3>
+                </div>
+                <div class="game-item">
+                    <div class="game-icon"><i class="fas fa-star"></i></div>
+                    <h3>Call of Duty</h3>
+                </div>
+                <div class="game-item">
+                    <div class="game-icon"><i class="fas fa-cube"></i></div>
+                    <h3>Minecraft</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2>تواصل معنا</h2>
+            <div class="contact-content">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h3>الهاتف</h3>
+                        <p dir="ltr">0704973576</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h3>البريد الإلكتروني</h3>
+                        <p>nigchtfalt@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 متجر حسابات الألعاب. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

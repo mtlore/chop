@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بيع حسابك - متجر حسابات الألعاب</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-storage.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    متجر حسابات الألعاب
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="marketplace.html">سوق الحسابات</a></li>
+                    <li><a href="sell.html" class="active">بيع حسابك</a></li>
+                    <li><a href="admin.html" class="admin-link">لوحة التحكم</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sell Account Section -->
+    <section class="sell-account">
+        <div class="container">
+            <div class="sell-content">
+                <div class="sell-header">
+                    <h1>بيع حسابك</h1>
+                    <p>قم بتعبئة النموذج أدناه لإضافة حسابك للبيع</p>
+                    <div class="fee-notice-header">
+                        <i class="fas fa-info-circle"></i>
+                        <span>رسوم النشر: 5 درهم مغربي (حوالي 0.50 دولار) - يتم الدفع قبل النشر</span>
+                    </div>
+                </div>
+
+                <form id="sellAccountForm" class="sell-form">
+                    <div class="form-group">
+                        <label for="gameName">اسم اللعبة *</label>
+                        <select id="gameName" required>
+                            <option value="">اختر لعبة...</option>
+                            <option value="Roblox">Roblox</option>
+                            <option value="PUBG">PUBG</option>
+                            <option value="Fortnite">Fortnite</option>
+                            <option value="Clash of Clans">Clash of Clans</option>
+                            <option value="Call of Duty">Call of Duty</option>
+                            <option value="Minecraft">Minecraft</option>
+                            <option value="أخرى">أخرى</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="accountLevel">مستوى الحساب *</label>
+                        <input type="text" id="accountLevel" placeholder="مثال: المستوى 50" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">وصف الحساب *</label>
+                        <textarea id="description" placeholder="اكتب وصفاً تفصيلياً للحساب (المميزات، الجودة، إلخ)" rows="5" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="price">السعر (بالدولار) *</label>
+                        <input type="number" id="price" placeholder="100" min="0" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="accountImage">صورة الحساب (اختياري)</label>
+                        <div class="file-upload">
+                            <input type="file" id="accountImage" accept="image/*">
+                            <label for="accountImage" class="file-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                اضغط لاختيار صورة أو اسحب الصورة هنا
+                            </label>
+                            <div id="imagePreview" class="image-preview"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sellerName">اسم البائع *</label>
+                        <input type="text" id="sellerName" placeholder="اسمك" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sellerEmail">البريد الإلكتروني *</label>
+                        <input type="email" id="sellerEmail" placeholder="بريدك الإلكتروني" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-large">إضافة الحساب للبيع</button>
+                </form>
+
+                <div id="successMessage" class="success-message" style="display: none;">
+                    <i class="fas fa-check-circle"></i>
+                    <p>تم إضافة حسابك بنجاح! سيتم مراجعته قريباً.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Listing Fee Modal -->
+    <div id="listingFeeModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeListingFeeModal()">&times;</span>
+            <h2>رسوم النشر</h2>
+            <div class="listing-fee-content">
+                <div class="fee-summary">
+                    <h3>تفاصيل الحساب المراد نشره</h3>
+                    <div id="listingAccountSummary"></div>
+                </div>
+                
+                <div class="fee-details">
+                    <div class="fee-item">
+                        <span>رسوم النشر:</span>
+                        <span class="fee-amount">5 درهم مغربي (حوالي 0.50 دولار)</span>
+                    </div>
+                    <div class="fee-total">
+                        <span>المجموع:</span>
+                        <span class="fee-amount total">5 درهم مغربي</span>
+                    </div>
+                </div>
+
+                <div class="fee-notice">
+                    <i class="fas fa-info-circle"></i>
+                    <p>يجب دفع رسوم النشر قبل نشر حسابك. هذه الرسوم تغطي تكاليف الصيانة والمراجعة.</p>
+                </div>
+
+                <div class="fee-payment">
+                    <button id="payListingFeeBtn" class="btn btn-primary">
+                        <i class="fab fa-paypal"></i>
+                        ادفع رسوم النشر (5 درهم)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Listing Fee Confirmation Modal -->
+    <div id="listingFeeConfirmationModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeListingFeeConfirmationModal()">&times;</span>
+            <h2>تأكيد دفع رسوم النشر</h2>
+            <div class="confirmation-content">
+                <i class="fas fa-check-circle success-icon"></i>
+                <p>هل قمت بدفع رسوم النشر عبر PayPal؟</p>
+                <div class="confirmation-buttons">
+                    <button onclick="confirmListingFeePayment()" class="btn btn-success">نعم، تم الدفع - انشر الحساب</button>
+                    <button onclick="closeListingFeeConfirmationModal()" class="btn btn-secondary">العودة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Listing Success Modal -->
+    <div id="listingSuccessModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeListingSuccessModal()">&times;</span>
+            <h2>تم النشر بنجاح!</h2>
+            <div class="success-content">
+                <i class="fas fa-check-circle success-icon"></i>
+                <h3>تم نشر حسابك بنجاح!</h3>
+                <p>سيتم مراجعة حسابك من قبل فريقنا ونشره في السوق خلال 24 ساعة.</p>
+                <p>ستتلقى إشعاراً عبر البريد الإلكتروني عند الموافقة على الحساب.</p>
+                <button onclick="closeListingSuccessModal()" class="btn btn-primary">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2>تواصل معنا</h2>
+            <div class="contact-content">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h3>الهاتف</h3>
+                        <p dir="ltr">0704973576</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h3>البريد الإلكتروني</h3>
+                        <p>nigchtfalt@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 متجر حسابات الألعاب. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
